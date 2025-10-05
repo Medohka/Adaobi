@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #fbeff5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 10px;
+      min-height: 100vh;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      max-width: 450px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      overflow: hidden;
+    }
+    .header {
+      background: #f8b8d0;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #4a0038;
+    }
+    .hero {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .hero img {
+      width: 100%;
+      display: block;
+    }
+    .hero-text {
+      position: absolute;
+      bottom: 12px;
+      left: 10px;
+      right: 10px;
+      color: white;
+      font-weight: bold;
+      text-shadow: 1px 1px 5px black;
+    }
+    .buttons {
+      margin: 15px 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .buttons button {
+      background: #f8b8d0;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .buttons button:hover {
+      background: #f48fb1;
+      color: white;
+    }
+
+    /* Sections */
+    .section {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: all 0.5s ease;
+      margin-top: 10px;
+    }
+    .section.active {
+      max-height: 600px;
+      opacity: 1;
+      padding-top: 10px;
+    }
+
+    /* Profile section */
+    .profile-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #fff0f6;
+      padding: 15px;
+      border-radius: 12px;
+    }
+    .profile-section img {
+      width: 100px;
+      height: 100px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 3px solid #f8b8d0;
+    }
+    .profile-section p {
+      flex: 1;
+      font-size: 14px;
+      text-align: left;
+      color: #4a0038;
+      line-height: 1.5;
+    }
+
+    /* Photos */
+    .photostrip {
+      background: black;
+      border-radius: 12px;
+      padding: 10px;
+      color: white;
+      max-height: 350px;
+      overflow-y: auto;
+    }
+    .photostrip img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .photostrip video {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .save-tip {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #555;
+      font-style: italic;
+    }
+
+    /* Voice Notes */
+    .voice-note {
+      background: #fff0f6;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .voice-note label {
+      font-weight: bold;
+      color: #d63384;
+      font-size: 14px;
+    }
+    .voice-note audio {
+      outline: none;
+      width: 180px;
+      height: 30px;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: gray;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">Happy birthday!</div>
+
+    <div class="hero">
+      <img src="photo_3_2025-10-04_19-02-48.jpg" alt="Birthday">
+      <div class="hero-text">Hi, twenties won! 💃🎉 Wishing you joy, love, and all the things that make you happiest 💕</div>
+    </div>
+
+    <div class="buttons">
+      <button onclick="toggleSection('profile')">👤 Profile</button>
+      <button onclick="toggleSection('twenty')">🎂 Twenty won</button>
+      <button onclick="toggleSection('readme')">💌 Messages</button>
+    </div>
+    <!-- Profile -->
+    <div id="profile" class="section">
+      <div class="profile-section">
+        <img src="photo_4_2025-10-04_19-02-48.jpg" alt="Profile">
+        <p>She is the eldest daughter, a girl full of ambition and dreams. With a heart full of determination, she always gives her best in everything she does. 💖</p>
+      </div>
+    </div>
+
+    <!-- Twenty -->
+    <div id="twenty" class="section">
+      <div class="photostrip">
+        <img src="photo_1_2025-10-04_19-02-48.jpg" alt="Memory 1">
+        <img src="photo_2_2025-10-04_19-02-48.jpg" alt="Memory 2">
+        <img src="photo_5_2025-10-04_19-02-48.jpg" alt="Memory 3">
+        <img src="photo_1_2025-10-05_19-23-00.jpg" alt="Memory 5">
+         <img src="photo_2_2025-10-05_19-23-00.jpg" alt="Memory 4">
+        <img src="photo_3_2025-10-05_19-23-00.jpg" alt="Memory 4">
+        <img src="photo_4_2025-10-05_19-23-00.jpg" alt="Memory 4">
+        <img src="photo_5_2025-10-05_19-23-00.jpg" alt="Memory 4">
+        <img src="photo_6_2025-10-05_19-23-00.jpg" alt="Memory 4">
+        <img src="photo_2025-10-04_19-58-51.jpg" alt="Memory 4">
+        
+      
+        <video controls>
+          <source src="IMG_1252.MP4" type="video/mp4"></video>
+          <video controls><source src="IMG_1317.MP4" type="video/mp4"></video>
+          <video controls><source src="IMG_3358.mp4" type="video/mp4"></video>
+
+
+          
+       
+
+      </div>
+      <div class="save-tip">💾 Long press or right-click to save any photo.</div>
+    </div>
+
+    <!-- Read Me -->
+    <div id="readme" class="section">
+      <div class="voice-note">
+        <label>✨🍰On Your Birthday</label>
+        <audio controls>
+          <source src="On Your Birthday.m4a" type="audio/mpeg">
+        </audio>
+      </div>
+      <div class="voice-note">
+        <label>🌸🫂memories</label>
+        <audio controls>
+          <source src="Memories.m4a" type="audio/mpeg">
+        </audio>
+      </div>
+      <div class="voice-note">
+        <label>😊 When you are happy</label>
+        <audio controls>
+          <source src="When You Are Happy.m4a" type="audio/mpeg">
+        </audio>
+      </div>
+      <div class="voice-note">
+        <label>😁😅 When i annoy you</label>
+        <audio controls>
+          <source src="When I Annoy You.m4a" type="audio/mpeg">
+        </audio>
+      </div>
+      <div class="voice-note">
+        <label>🫂🥹When you are Tired</label>
+        <audio controls>
+          <source src="When You Are Tired.m4a" type="audio/mpeg">
+        </audio>
+      </div>
+      <div class="voice-note">
+        <label>💖 Everything will be fine</label>
+        <audio controls>
+          <source src="Everything Will Be Fine.m4a" type="audio/mpeg">
+        </audio>
+      </div>
+      <div class="voice-note">
+        <label>😭🤧When you travel </label>
+        <audio controls>
+          <source src="When You Travel.m4a" type="audio/mpeg">
+        </audio>
+      </div>
+      <div class="voice-note">
+        <label>💖On your 22nd Birthday</label>
+        <audio controls>
+          <source src="On Your 22nd Birthday.m4a" type="audio/mpeg">
+        </audio>
+      </div>
+      
+    </div>
+
+    <footer>(Your sister 💕)</footer><br><p>Chinenye</p><br><i>cheers to more 30<sup>th</sup> October</i>
+  </div>
+
+  <script>
+    function toggleSection(id) {
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(sec => {
+        if (sec.id === id) {
+          sec.classList.toggle('active');
+        } else {
+          sec.classList.remove('active');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
